@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Expense Tracker</title>
+
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <!-- AUTHENTICATION SECTION -->
+
+<section id="authSection" class="container">
+
+    <div class="card">
+
+        <h2>Welcome to Smart Expense Tracker</h2>
+        <p>Manage your expenses securely.</p>
+
+        <!-- LOGIN FORM -->
+
+        <div id="loginForm">
+
+            <h3>Login</h3>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="loginEmail"
+                       placeholder="Enter your email">
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword"
+                       placeholder="Enter your password">
+            </div>
+
+            <button id="loginBtn" class="btn-primary">
+                Login
+            </button>
+
+            <p>
+                Don't have an account?
+                <a href="#" id="showRegister">Register</a>
+            </p>
+
+            <div id="loginMessage" class="message"></div>
+
+        </div>
+
+        <!-- REGISTER FORM -->
+
+        <div id="registerForm" style="display:none;">
+
+            <h3>Create Account</h3>
+
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="registerUsername"
+                       placeholder="Enter username">
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="registerEmail"
+                       placeholder="Enter email">
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="registerPassword"
+                       placeholder="Minimum 8 characters">
+            </div>
+
+            <button id="registerBtn" class="btn-primary">
+                Create Account
+            </button>
+
+            <p>
+                Already have an account?
+                <a href="#" id="showLogin">Login</a>
+            </p>
+
+            <div id="registerMessage" class="message"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<div class="container" id="dashboardSection" 
+  style="display:none;">
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div>
+            <h1>Smart Expense Tracker</h1>
+            <p>Manage your money smarter.</p>
+        </div>
+
+            <div>
+    <button id="refreshBtn" class="btn-secondary">
+        ↻ Refresh
+    </button>
+
+    <button id="logoutBtn" class="btn-secondary">
+        Logout
+    </button>
+            </div>
+
+    </header>
+
+
+    <!-- DASHBOARD CARDS -->
+
+    <section class="dashboard-grid">
+
+        <div class="dashboard-card">
+            <p>Total Expenses</p>
+            <h2 id="totalExpenses">₹0</h2>
+        </div>
+
+        <div class="dashboard-card">
+            <p>Transactions</p>
+            <h2 id="transactionCount">0</h2>
+        </div>
+
+        <div class="dashboard-card">
+            <p>Average Expense</p>
+            <h2 id="averageExpense">₹0</h2>
+        </div>
+
+    </section>
+
+
+    <!-- MONTHLY BUDGET -->
+
+    <section class="section">
+
+        <div class="section-header">
+            <div>
+                <h2>Monthly Budget</h2>
+                <p>Track your monthly spending limit.</p>
+            </div>
+        </div>
+
+        <div class="card">
+
+            <div class="budget-form">
+
+                <div class="form-group">
+
+                    <label for="budgetMonth">Select Month</label>
+
+                    <input type="month" id="budgetMonth">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="budgetAmount">Budget Amount (₹)</label>
+
+                    <input
+                        type="number"
+                        id="budgetAmount"
+                        placeholder="5000"
+                        min="1"
+                    >
+                  <button id="saveBudgetBtn" class="btn-primary">
+    Save Budget
+                  </button>
+
+                </div>
+
+            <div id="budgetMessage" class="message"></div>
+
+            <div class="budget-details">
+
+                <div>
+                    <span>Monthly Budget</span>
+                    <strong id="displayBudget">₹0</strong>
+                </div>
+
+                <div>
+                    <span>Total Spending</span>
+                    <strong id="displaySpending">₹0</strong>
+                </div>
+
+                <div>
+                    <span>Remaining</span>
+                    <strong id="displayRemaining">₹0</strong>
+                </div>
+
+            </div>
+
+            <div class="progress-info">
+
+                <span>Budget Usage</span>
+
+                <strong id="budgetPercentage">0%</strong>
+
+            </div>
+
+            <div class="progress-track">
+
+                <div id="budgetProgress" class="progress-bar"></div>
+
+            </div>
+
+            <p id="budgetStatus" class="budget-status">
+                Set your monthly budget.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- FINANCIAL INSIGHTS -->
+
+    <section class="section">
+
+        <div class="section-header">
+            <div>
+                <h2>Financial Insights</h2>
+                <p>Understand your spending habits.</p>
+            </div>
+        </div>
+
+        <div class="insights-grid">
+
+            <div class="insight-card">
+                <span>Highest Category</span>
+                <h3 id="highestCategory">-</h3>
+                <p id="highestCategoryAmount">₹0</p>
+            </div>
+
+            <div class="insight-card">
+                <span>Lowest Category</span>
+                <h3 id="lowestCategory">-</h3>
+                <p id="lowestCategoryAmount">₹0</p>
+            </div>
+
+            <div class="insight-card">
+                <span>Daily Average</span>
+                <h3 id="dailyAverage">₹0</h3>
+                <p>Based on selected month</p>
+            </div>
+
+            <div class="insight-card">
+                <span>Highest Transaction</span>
+                <h3 id="topExpenseTitle">-</h3>
+                <p id="topExpense">₹0</p>
+            </div>
+
+        </div>
+
+        <div class="card">
+            <h3>Spending Analysis</h3>
+            <p id="spendingInsights">Add expenses to see insights.</p>
+        </div>
+
+    </section>
+
+
+    <!-- CHARTS -->
+
+    <section class="section">
+
+        <div class="section-header">
+            <div>
+                <h2>Expense Analytics</h2>
+                <p>Visualize your spending.</p>
+            </div>
+        </div>
+
+        <div class="charts-grid">
+
+            <div class="card chart-card">
+                <h3>Category Expenses</h3>
+                <canvas id="categoryChart"></canvas>
+            </div>
+
+            <div class="card chart-card">
+                <h3>Monthly Expenses</h3>
+                <canvas id="monthlyChart"></canvas>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ADD EXPENSE -->
+
+    <section class="section" id="expenseFormSection">
+
+        <div class="section-header">
+            <div>
+                <h2 id="expenseFormHeading">Add New Expense</h2>
+                <p>Record your daily transactions.</p>
+            </div>
+        </div>
+
+        <div class="card">
+
+            <form id="expenseForm">
+
+                <input type="hidden" id="expenseId">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="title">Expense Title</label>
+
+                        <input
+                            type="text"
+                            id="title"
+                            placeholder="e.g. Grocery"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="amount">Amount (₹)</label>
+
+                        <input
+                            type="number"
+                            id="amount"
+                            placeholder="500"
+                            min="0.01"
+                            step="0.01"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="category">Category</label>
+
+                        <select id="category" required>
+
+                            <option value="">Select Category</option>
+                            <option value="Food">Food</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Bills">Bills</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Health">Health</option>
+                            <option value="Education">Education</option>
+                            <option value="Other">Other</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="expenseDate">Date</label>
+
+                        <input
+                            type="date"
+                            id="expenseDate"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group full-width">
+
+                        <label for="notes">Notes</label>
+
+                        <textarea
+                            id="notes"
+                            placeholder="Optional notes"
+                        ></textarea>
+
+                    </div>
+
+                </div>
+
+                <div class="button-group">
+
+                    <button type="submit" class="btn-primary" id="submitExpenseBtn">
+                        Add Expense
+                    </button>
+
+                    <button type="button" id="cancelEditBtn" class="btn-secondary hidden">
+                        Cancel Edit
+                    </button>
+
+                </div>
+
+            </form>
+
+            <p id="message" class="message"></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- EXPENSE HISTORY -->
+
+    <section class="section" id="expenseHistorySection">
+
+        <div class="section-header">
+            <div>
+                <h2>Expense History</h2>
+                <p>View and manage your transactions.</p>
+            </div>
+
+            <button id="exportBtn" class="btn-secondary">
+                Export CSV
+            </button>
+
+        </div>
+
+        <div class="card">
+
+            <div class="filter-grid">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search expenses..."
+                >
+
+                <select id="categoryFilter">
+
+                    <option value="">All Categories</option>
+                    <option value="Food">Food</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Health">Health</option>
+                    <option value="Education">Education</option>
+                    <option value="Other">Other</option>
+
+                </select>
+
+                <input type="month" id="monthFilter">
+
+                <button id="clearFilters" class="btn-secondary">
+                    Clear Filters
+                </button>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Amount</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                            <th>Notes</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="expenseList">
+
+                        <tr>
+                            <td colspan="5">Loading expenses...</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- RECURRING EXPENSES -->
+
+    <section class="section recurring-section">
+
+        <div class="section-header">
+            <div>
+                <h2>Recurring Expenses</h2>
+                <p>Manage your regular monthly expenses.</p>
+            </div>
+        </div>
+
+        <div class="card">
+
+            <h3>Add Recurring Expense</h3>
+
+            <form id="recurringForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="recurringTitle">Expense Title</label>
+
+                        <input
+                            type="text"
+                            id="recurringTitle"
+                            placeholder="Mobile Recharge"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="recurringAmount">Amount (₹)</label>
+
+                        <input
+                            type="number"
+                            id="recurringAmount"
+                            placeholder="299"
+                            min="0.01"
+                            step="0.01"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="recurringCategory">Category</label>
+
+                        <select id="recurringCategory" required>
+
+                            <option value="">Select Category</option>
+                            <option value="Food">Food</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Bills">Bills</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Health">Health</option>
+                            <option value="Education">Education</option>
+                            <option value="Other">Other</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="recurringDay">Day of Month</label>
+
+                        <input
+                            type="number"
+                            id="recurringDay"
+                            min="1"
+                            max="31"
+                            placeholder="5"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group full-width">
+
+                        <label for="recurringNotes">Notes</label>
+
+                        <input
+                            type="text"
+                            id="recurringNotes"
+                            placeholder="Optional notes"
+                        >
+
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn-primary">
+                    Add Recurring Expense
+                </button>
+
+            </form>
+
+            <p id="recurringMessage" class="message"></p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Your Recurring Expenses</h3>
+
+            <div id="recurringList">
+                Loading recurring expenses...
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>Smart Expense Tracker © 2026</p>
+        <p>Manage your money. Build better habits.</p>
+    </footer>
+
+</>
+
+
+<!-- SCRIPTS: Keep these at the bottom -->
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="./script.js"></script>
+  
+</body>
+</html>

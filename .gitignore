@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+
+# Secrets
+secret.key
+.env
+.env.*
+
+# Database
+*.db
+*.sqlite3
+
+# Backups
+backup/
+*_backup*
+
+# IDE files
+.vscode/
+.idea/
+
+# Temporary files
+*.log
+.DS_Store
